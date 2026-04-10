@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TruthGuard - Detect Fake Information</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+}
+
+header{
+    background:#111827;
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    margin:0;
+}
+
+nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(to right,#007bff,#00c6ff);
+    color:white;
+}
+
+.hero h2{
+    font-size:40px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-top:10px;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:white;
+    color:#007bff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.section{
+    padding:50px 20px;
+    text-align:center;
+}
+
+.features{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    width:250px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ TruthGuard</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Try Demo</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Detect Fake News & Misinformation Instantly</h2>
+    <p>Analyze tweets and online content using AI to identify misleading or false claims.</p>
+    <button class="btn" onclick="scrollToDemo()">Try Now</button>
+</section>
+
+<section id="about" class="section">
+    <h2>About TruthGuard</h2>
+    <p>
+        TruthGuard is a smart tool designed to help users identify fake or misleading information on social media platforms like Twitter (X).
+        With the rise of misinformation, it becomes crucial to verify claims before believing or sharing them.
+        This tool uses intelligent analysis techniques to evaluate the authenticity of content.
+    </p>
+</section>
+
+<section id="features" class="section">
+    <h2>Features</h2>
+    <div class="features">
+        <div class="card">
+            <h3>⚡ Instant Analysis</h3>
+            <p>Quickly evaluate any tweet or text within seconds.</p>
+        </div>
+        <div class="card">
+            <h3>🧠 AI Detection</h3>
+            <p>Uses intelligent algorithms to detect misleading patterns.</p>
+        </div>
+        <div class="card">
+            <h3>🚫 Fake Content Alerts</h3>
+            <p>Warns users about potentially false or harmful information.</p>
+        </div>
+        <div class="card">
+            <h3>🔌 Extension Ready</h3>
+            <p>Can be integrated as a browser extension for real-time detection.</p>
+        </div>
+    </div>
+</section>
+
+<section id="demo" class="section">
+    <h2>Try Demo</h2>
+    <p>Paste a tweet or claim below to check its authenticity.</p>
+
+    <textarea id="inputText" placeholder="Enter tweet text..." style="width:300px;height:100px;padding:10px;"></textarea><br>
+    <button class="btn" onclick="analyzeText()">Check</button>
+
+    <div id="output" style="margin-top:15px;font-weight:bold;"></div>
+</section>
+
+<div class="footer">
+    <p>© 2026 TruthGuard | Built for awareness against misinformation</p>
+</div>
+
+<script>
+function scrollToDemo(){
+    document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+}
+
+function analyzeText(){
+    const text = document.getElementById("inputText").value.toLowerCase();
+    const output = document.getElementById("output");
+
+    const fakeKeywords = ["shocking truth", "100% cure", "government hiding", "click here", "miracle"];
+    const realKeywords = ["research", "study shows", "verified", "official report"];
+
+    let fakeScore = 0;
+    let realScore = 0;
+
+    fakeKeywords.forEach(word => {
+        if(text.includes(word)) fakeScore++;
+    });
+
+    realKeywords.forEach(word => {
+        if(text.includes(word)) realScore++;
+    });
+
+    if(fakeScore > realScore){
+        output.innerHTML = "⚠️ Likely Fake Information";
+    }
+    else if(realScore > fakeScore){
+        output.innerHTML = "✅ Likely Reliable Information";
+    }
+    else{
+        output.innerHTML = "🤔 Uncertain - Needs Verification";
+    }
+}
+</script>
+
+</body>
+</html>
+
